@@ -1,3 +1,21 @@
 spring:
   application:
     name: sql-query-api
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/shoemart_db
+    username: postgres
+    password: 2005
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+    show-sql: true
+    open-in-view: false
+
+
