@@ -1,15 +1,22 @@
 package com.practise.sqlqueryapi.controller;
 
+import com.practise.sqlqueryapi.model.dto.ProductDTO;
+import com.practise.sqlqueryapi.service.QueryService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("api/query")
+@RequiredArgsConstructor
 public class QueryController {
+    private final QueryService queryService;
 
     @GetMapping
-    public String getQueryAndResult(){
-        return "Sql Query Test";
+    public List<ProductDTO> getQueryAndResult(){
+        return queryService.getAllProducts();
     }
 }
