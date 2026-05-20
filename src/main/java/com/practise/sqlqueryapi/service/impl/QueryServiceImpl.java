@@ -33,8 +33,9 @@ public class QueryServiceImpl implements QueryService {
     public ProductResponse getProductResponse() {
         List<Product> products =  nativeRepository.getProductResponse();
         ProductResponse productResponse = new ProductResponse();
+        productResponse.setQuery(nativeRepository.getQueryString());
         productResponse.setCount(products.size());
-        productResponse.setProducts(products);
+        productResponse.setProducts(getAllProducts());
         return productResponse;
     }
 }

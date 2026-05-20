@@ -1,13 +1,11 @@
 package com.practise.sqlqueryapi.repository.impl;
 
-import com.practise.sqlqueryapi.model.dto.ProductDTO;
 import com.practise.sqlqueryapi.model.entity.Product;
-import com.practise.sqlqueryapi.model.response.ProductResponse;
 import com.practise.sqlqueryapi.repository.QueryRepository;
+import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.jdbc.core.BeanPropertyRowMapper;
 import org.springframework.jdbc.core.JdbcTemplate;
-import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -17,6 +15,7 @@ import java.util.List;
 public class QueryRepositoryImpl implements QueryRepository {
 
     private final JdbcTemplate template;
+    private String sql;
 
     @Override
     public List<Product> getALlProducts() {
@@ -26,7 +25,13 @@ public class QueryRepositoryImpl implements QueryRepository {
 
     @Override
     public List<Product> getProductResponse() {
-        return template.query("SELECT * FROM products",
+        sql = "SELECT * FROM products";
+        return template.query(sql,
                 new BeanPropertyRowMapper<>(Product.class));
+    }
+
+    @Override
+    public String getQueryString() {
+       return sql;
     }
 }
