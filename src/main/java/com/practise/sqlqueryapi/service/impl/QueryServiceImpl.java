@@ -1,9 +1,7 @@
 package com.practise.sqlqueryapi.service.impl;
 
 import com.practise.sqlqueryapi.model.dto.ProductDTO;
-import com.practise.sqlqueryapi.model.entity.Product;
 import com.practise.sqlqueryapi.model.response.ProductResponse;
-import com.practise.sqlqueryapi.repository.ProductRepository;
 import com.practise.sqlqueryapi.repository.QueryRepository;
 import com.practise.sqlqueryapi.service.QueryService;
 import lombok.RequiredArgsConstructor;
@@ -25,17 +23,19 @@ public class QueryServiceImpl implements QueryService {
                         product.getName(),
                         product.getPriceValue(),
                         product.getCategory(),
-                        product.getDiscount()
+                        product.getDiscount(),
+                        product.getRating()>5,
+                        product.getPriceValue()>5000
                 )).toList();
     }
 
     @Override
     public ProductResponse getProductResponse() {
-        List<Product> products =  nativeRepository.getProductResponse();
-        ProductResponse productResponse = new ProductResponse();
-        productResponse.setQuery(nativeRepository.getQueryString());
-        productResponse.setCount(products.size());
-        productResponse.setProducts(getAllProducts());
-        return productResponse;
+        List<ProductDTO> products =  nativeRepository.getProductResponse();
+        return ProductResponse.builder()
+                .query(nativeRepository.getQueryString())
+                .count(products.size())
+                .products(products)
+                .build();
     }
 }

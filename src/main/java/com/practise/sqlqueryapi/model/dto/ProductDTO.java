@@ -15,4 +15,6 @@ public class ProductDTO {
     private Double price;
     private String category;
     private Integer discount;
+    private boolean isPopular;
+    private boolean isHighValue;
 }

@@ -1,5 +1,6 @@
 package com.practise.sqlqueryapi.repository;
 
+import com.practise.sqlqueryapi.model.dto.ProductDTO;
 import com.practise.sqlqueryapi.model.entity.Product;
 
 import java.util.List;
@@ -7,6 +8,6 @@ import java.util.List;
 public interface QueryRepository {
     List<Product> getALlProducts();
 
-    List<Product> getProductResponse();
+    List<ProductDTO> getProductResponse();
     String getQueryString();
 }
