@@ -1,6 +1,9 @@
 package com.practise.sqlqueryapi.service.impl;
 
 import com.practise.sqlqueryapi.model.dto.ProductDTO;
+import com.practise.sqlqueryapi.model.entity.Product;
+import com.practise.sqlqueryapi.model.response.ProductResponse;
+import com.practise.sqlqueryapi.repository.ProductRepository;
 import com.practise.sqlqueryapi.repository.QueryRepository;
 import com.practise.sqlqueryapi.service.QueryService;
 import lombok.RequiredArgsConstructor;
@@ -24,5 +27,14 @@ public class QueryServiceImpl implements QueryService {
                         product.getCategory(),
                         product.getDiscount()
                 )).toList();
+    }
+
+    @Override
+    public ProductResponse getProductResponse() {
+        List<Product> products =  nativeRepository.getProductResponse();
+        ProductResponse productResponse = new ProductResponse();
+        productResponse.setCount(products.size());
+        productResponse.setProducts(products);
+        return productResponse;
     }
 }
