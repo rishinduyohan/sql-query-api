@@ -32,7 +32,7 @@ public class QueryServiceImpl implements QueryService {
 
     @Override
     public ProductResponse getProductRequest(String request) {
-        List<ProductDTO> products =  nativeRepository.getProductRequest(genarateSqlQuery(request));
+        List<ProductDTO> products =  nativeRepository.getProductRequest(generateSqlQuery(request));
         return ProductResponse.builder()
                 .query(nativeRepository.getQueryString())
                 .count(products.size())
@@ -50,12 +50,12 @@ public class QueryServiceImpl implements QueryService {
                 .build();
     }
 
-    private String genarateSqlQuery(String request){
+    private String generateSqlQuery(String request){
         if (request!=null && !request.isEmpty()){
             if (request.contains("most popular")){
                 return "where rating > 4";
             } else if (request.contains("less popular")) {
-                return "where rating < 4";
+                return "where rating < 5";
             }
         }
         return "";
