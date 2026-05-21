@@ -7,7 +7,7 @@ import java.util.List;
 
 public interface QueryRepository {
     List<Product> getALlProducts();
-
     List<ProductDTO> getProductResponse();
+    List<ProductDTO> getProductRequest(String request);
     String getQueryString();
 }

@@ -32,6 +32,13 @@ public class QueryRepositoryImpl implements QueryRepository {
     }
 
     @Override
+    public List<ProductDTO> getProductRequest(String request) {
+        sql = "SELECT * FROM products "+request;
+        return template.query(sql,
+                new ProductRowMapper());
+    }
+
+    @Override
     public String getQueryString() {
        return sql;
     }

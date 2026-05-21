@@ -7,6 +7,7 @@ import com.practise.sqlqueryapi.service.QueryService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.lang.classfile.instruction.SwitchCase;
 import java.util.List;
 
 @Service
@@ -30,6 +31,16 @@ public class QueryServiceImpl implements QueryService {
     }
 
     @Override
+    public ProductResponse getProductRequest(String request) {
+        List<ProductDTO> products =  nativeRepository.getProductRequest(genarateSqlQuery(request));
+        return ProductResponse.builder()
+                .query(nativeRepository.getQueryString())
+                .count(products.size())
+                .products(products)
+                .build();
+    }
+
+    @Override
     public ProductResponse getProductResponse() {
         List<ProductDTO> products =  nativeRepository.getProductResponse();
         return ProductResponse.builder()
@@ -37,5 +48,16 @@ public class QueryServiceImpl implements QueryService {
                 .count(products.size())
                 .products(products)
                 .build();
+    }
+
+    private String genarateSqlQuery(String request){
+        if (request!=null && !request.isEmpty()){
+            if (request.contains("most popular")){
+                return "where rating > 4";
+            } else if (request.contains("less popular")) {
+                return "where rating < 4";
+            }
+        }
+        return "";
     }
 }
